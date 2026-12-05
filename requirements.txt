@@ -1,0 +1,8 @@
+﻿streamlit
+pandas
+numpy
+cryptography
+scikit-learn
+faker
+plotly
+pytest
