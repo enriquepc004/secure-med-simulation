@@ -18,8 +18,8 @@ def render(visited_missions: list[str], navigate_to: Callable[[str], None]) -> N
             "un proveedor de nube que no debe conocer más información de la necesaria."
         )
         st.caption(
-            "Interfaz de demostración inspirada en Yang, Li y Niu (2015); "
-            "las operaciones criptográficas aún no están implementadas."
+            "Simulación inspirada en Yang, Li y Niu (2015), con historiales sintéticos "
+            "y partición vertical."
         )
     with control_column:
         st.progress(
