@@ -62,7 +62,7 @@ ACTORS = (
 )
 
 
-def render_stage_heading(stage: dict[str, object]) -> None:
+def render_stage_heading(stage: dict[str, object], note: str | None = None) -> None:
     """Render a concise stage title, objective, and implementation status."""
     st.title(str(stage["title"]))
     st.markdown(
@@ -70,8 +70,8 @@ def render_stage_heading(stage: dict[str, object]) -> None:
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<p class="implementation-note">Interfaz de demostración; '
-        "la operación criptográfica está pendiente.</p>",
+        '<p class="implementation-note">'
+        f'{note or "Interfaz de demostración. La operación criptográfica está pendiente."}</p>',
         unsafe_allow_html=True,
     )
 

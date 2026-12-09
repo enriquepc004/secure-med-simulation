@@ -75,7 +75,7 @@ def required_tables(profile: str, mode: str) -> tuple[str, ...]:
     return MODE_SOURCES[mode]
 
 
-def _indexed_table(cloud: CloudPartition, name: str) -> dict[str, dict[str, str]]:
+def index_published_table(cloud: CloudPartition, name: str) -> dict[str, dict[str, str]]:
     table = cloud.tables.get(name)
     if table is None:
         raise ReconstructionError(f"Falta la tabla {name} para esta modalidad.")
@@ -147,6 +147,8 @@ def reconstruct(
     mode: str,
     *,
     recipient_key: RSAPrivateKey | None = None,
+    benchmark_full: bool = True,
+    selected_record: str | None = None,
 ) -> ReconstructionResult:
     """Execute the authorized mode using only the necessary published tables."""
     started = perf_counter()
@@ -154,8 +156,13 @@ def reconstruct(
     cloud = partition.cloud
     if not getattr(cloud, "partition_id", None):
         raise ReconstructionError("Vuelve a ejecutar la partición para registrar el origen de las tablas.")
-    indexed = {name: _indexed_table(cloud, name) for name in sources}
+    indexed = {name: index_published_table(cloud, name) for name in sources}
     record_ids = tuple(indexed["Tp"])
+    if selected_record is not None:
+        if mode != "T" or selected_record not in indexed["Tp"]:
+            raise ReconstructionError("El historial no está disponible para esta recuperación.")
+        record_ids = (selected_record,)
+        indexed["Te"] = {selected_record: indexed["Te"][selected_record]}
     timings = {"table_validation": perf_counter() - started}
     columns = MODE_COLUMNS[mode]
     privacy = None
@@ -204,7 +211,7 @@ def reconstruct(
         timings["type_validation"] = perf_counter() - validation_started
 
     timings["total"] = perf_counter() - started
-    if mode == "T":
+    if mode == "T" and benchmark_full and selected_record is None:
         timings["full_decryption"] = _benchmark_full_decryption(
             cast(list[MedicalRecord], rows), private_key
         )

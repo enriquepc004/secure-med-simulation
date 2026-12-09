@@ -6,7 +6,9 @@ presenta siete etapas inspiradas en Yang, Li y Niu (2015).
 
 > **Estado actual:** la misión 1 genera historiales sintéticos, la misión 2
 > los divide en tres tablas y la misión 3 recupera los historiales según el
-> perfil de acceso. Las tres misiones permiten descargar sus resultados.
+> perfil de acceso. La misión 4 comprueba una copia recibida y la misión 5
+> ejecuta desafíos de integridad sobre bloques del proveedor simulado.
+> La misión 6 busca historiales y compara cuatro modalidades de relevancia.
 
 ## Requisitos
 
@@ -42,7 +44,8 @@ aparecen deshabilitados.
 - `views/`: bienvenida, misiones y componentes visuales compartidos.
 - `.streamlit/config.toml`: tema claro base de Streamlit.
 - `assets/styles.py`: estilos compartidos de la interfaz.
-- `src/`: generación de datos, cifrado, anonimización, partición y reconstrucción.
+- `src/`: generación, cifrado, anonimización, partición, reconstrucción,
+  integridad local y remota y búsqueda híbrida.
 - `tests/`: pruebas de navegación, lógica de negocio e integración con Streamlit.
 - `data/synthetic/`, `experiments/`, `results/`: espacios reservados para
   futuras fases del proyecto.
@@ -189,6 +192,215 @@ autorizaciones dentro de una única sesión de Streamlit.
   modalidad o clave retira la vista activa. Generar otro lote o volver a
   publicar las particiones elimina las vistas y tiempos de la ejecución
   anterior.
+
+## Misión 4 · Integridad local
+
+En **Integridad local**, selecciona Tp, Ts o T y pulsa **Generar
+referencias**. El propietario simulado prepara las referencias sobre la
+vista legítima. El destinatario compara los resúmenes con los que obtiene
+de su copia recibida. Puedes comprobar uno o varios cambios y restaurar
+la copia explícitamente para repetir la demostración.
+
+### Representación y mecanismos
+
+- **SHA-256 con XOR** reproduce `rh = H(tid ⊕ A₁ ⊕ … ⊕ Aₙ)` de la
+  sección 3.3.3 del artículo. Esa sección define H de forma genérica.
+  La simulación usa SHA-256, codifica cada valor, incluido `record_id`,
+  como un escalar JSON en UTF-8 y rellena con bytes cero a la derecha hasta
+  la longitud máxima dentro del registro. Se calcula el XOR byte a byte
+  y se aplica SHA-256 al resultado.
+- **HMAC-SHA-256** es la mejora propuesta en la memoria. Autentica un JSON
+  UTF-8 que contiene una etiqueta de versión, el identificador de la
+  partición, la modalidad y la lista ordenada de campos. Cada campo
+  incluye su nombre, tipo y valor, incluido `record_id`. La comparación
+  de etiquetas usa una función de tiempo constante. El propietario y el
+  destinatario comparten una clave aleatoria de 32 bytes, independiente de
+  AES y de la semilla. La clave y las referencias se guardan del lado de
+  los participantes simulados, fuera del objeto que representa al
+  proveedor.
+
+El hash necesita referencias fiables. XOR es conmutativo y pierde la
+asociación entre cada valor y su campo. HMAC conserva esa asociación y
+permite comprobar autenticidad frente a quien carece de la clave. Los
+participantes que comparten la clave pueden generar etiquetas y una copia
+idéntica de la misma publicación vuelve a verificar. La demostración no
+implementa un protocolo de distribución de claves ni de frescura.
+
+### Estado y mediciones
+
+- Se reutiliza la reconstrucción autorizada y se comprueba que la vista
+  coincide con el lote legítimo antes de crear sus referencias. Cada
+  referencia se vincula a la ejecución de partición y a Tp, Ts o T. El
+  identificador de registro enlaza la verificación aunque cambie el orden
+  de las filas y solo se muestra como campo en T.
+- `derived_results["local_integrity"]` conserva la copia legítima, la copia
+  recibida, las referencias y los informes. Cambiar de modalidad, regenerar
+  el lote o repetir la partición elimina la demostración anterior. Editar o
+  restaurar la copia invalida los informes de esa copia, y las referencias
+  quedan disponibles para verificarla otra vez.
+- `perf_counter` mide la generación de resúmenes y la verificación del lote.
+  La generación excluye la reconstrucción y la creación de la clave. La
+  verificación incluye comprobar esquema, identificadores y referencias.
+  El tamaño indicado cuenta los 32 bytes de cada resumen binario.
+
+## Misión 5 · Integridad remota
+
+Después de publicar las particiones, abre **Integridad remota** y
+elige Tp, Ta o Te. La simulación reutiliza el CSV en memoria de la tabla
+para esa ejecución. Divide el archivo byte a byte en bloques consecutivos,
+con índices del 1 al total y con el último bloque de la longitud restante.
+Para obtener el exponente `mᵢ`, antepone el byte `01` y convierte el bloque
+a un entero en orden big endian. Esto preserva la longitud y los ceros
+iniciales sin cambiar los bytes del archivo.
+
+| Fase | Operación |
+|---|---|
+| Setup | Genera dos primos seguros distintos de 256 bits y su módulo RSA de 512 bits, independiente de RSA-OAEP. Eleva al cuadrado un elemento invertible y comprueba que el resultado tiene orden `((p−1)/2)((q−1)/2)`. |
+| TagGen | Calcula `Dᵢ = g^mᵢ mod N` antes de simular daños. El propietario puede reducir el exponente módulo el orden de `g` para obtener la misma etiqueta con menos trabajo. |
+| Challenge | El propietario elige una semilla nueva de 128 bits y un exponente privado `s`. Envía `c`, la semilla y `gˢ mod N`. Se descarta el caso en que `gˢ = 1`. |
+| GenProof | El proveedor obtiene los índices `vᵢ` y calcula `R = (gˢ)^(Σ vᵢ mᵥᵢ) mod N` con los bloques almacenados. Si falta uno, devuelve una respuesta sin prueba. |
+| CheckProof | El propietario vuelve a obtener los índices y calcula `P = ∏ Dᵥᵢ^vᵢ mod N` y `R′ = Pˢ mod N`. Acepta si la respuesta coincide. |
+
+El muestreo adapta la función pseudoaleatoria del artículo a HMAC-SHA-256
+con la semilla del desafío como clave pública de selección. Un
+Fisher–Yates parcial y el rechazo de valores que sesgarían el módulo
+producen índices distintos y sin sesgo de reducción. Ambos participantes
+reproducen la misma selección a partir de la semilla y del total de
+bloques. `p` y `q` se descartan tras generar las etiquetas. `s` se conserva
+en el propietario durante la comprobación. La interfaz solo muestra los
+índices, la respuesta y el valor esperado.
+
+### Probabilidad de detección
+
+Con `n` bloques, `d` eliminados y `c` comprobados, la probabilidad exacta
+de seleccionar algún bloque eliminado es
+`1 − C(n−d,c) / C(n,c)`. Se evalúa con el logaritmo del producto de
+probabilidades de no selección. Si `d=0` o `c=0`, vale 0. Si
+`c>n−d`, vale 1. Esta fórmula exacta complementa la cota inferior del
+artículo `1 − ((n−d)/n)^c`. En el caso no trivial la interfaz muestra
+también la cota superior corregida
+`1 − ((n−c+1−d)/(n−c+1))^c`. A la expresión superior impresa en el PDF
+le falta el complemento `1 −` para acotar la probabilidad de detección.
+
+**Aplicar cambios** prepara una copia con los primeros `d` bloques
+eliminados y la cantidad indicada de bloques siguientes alterados. Una
+comprobación puede pasar si omite los bloques eliminados. La serie
+ejecuta desafíos reales e independientes para el tamaño elegido, su
+mitad y su doble ajustados al rango válido. La gráfica compara las
+pérdidas detectadas con la probabilidad exacta. Los rechazos por
+alteraciones se contabilizan aparte de esa frecuencia.
+
+### Alcance y medición
+
+El módulo de 512 bits es didáctico. La identidad algebraica verifica
+la igualdad esperada bajo el modelo de la demostración. Las etiquetas
+públicas son deterministas, la exponenciación solo distingue exponentes
+módulo el orden del grupo y la suma ponderada comprime varios bloques
+en un único exponente. Estas propiedades limitan lo que puede inferirse
+frente a un proveedor malicioso. La aceptación de una muestra indica
+que la prueba coincidió para ese desafío. La restauración usa una copia
+legítima reservada a la simulación. El verificador usa las etiquetas.
+
+Los tiempos de Setup y TagGen se separan de los de Challenge, GenProof
+y CheckProof. La comunicación cuenta el tamaño de los mensajes JSON
+compactos del desafío y la respuesta, con valores grandes en hexadecimal.
+El tamaño de las etiquetas se calcula a 64 bytes binarios por etiqueta.
+La comparación con el archivo completo es de volumen. El experimento del
+artículo usó un archivo de 17,1 GB y varió el tamaño de bloque. La
+simulación mide cómputo y serialización en memoria sobre CSV sintéticos.
+Los resultados se conservan en
+`derived_results["remote_integrity"]`. Cambiar la tabla, el tamaño de
+bloque, el lote o la partición elimina la configuración previa.
+Preparar de nuevo genera parámetros, etiquetas y almacenamiento nuevos.
+
+## Misión 6 · Búsqueda híbrida
+
+Publica la partición y abre **Búsqueda híbrida**. El **Propietario ·
+Evaluación** prepara los índices y puede ejecutar las tres consultas de
+referencia. Escoge **Médico autorizado** para ejecutar HS-T o HS-B,
+comparar el puesto de cada historial y solicitar la recuperación de uno
+de los resultados visibles. El investigador clínico consulta MI. El
+epidemiológico consulta MI y puede ver los QID publicados en Ta. El
+destinatario no autorizado carece de acceso a los índices.
+
+### Normalización e índices
+
+La indexación y las consultas aplican `casefold`, descomposición NFKD
+y eliminación de las marcas combinantes. La puntuación separa palabras.
+Los correos y los compuestos alfanuméricos como identificadores y
+teléfonos se conservan como un solo término. Los códigos postales
+mantienen sus ceros iniciales. La frecuencia de cada término se conserva
+en los documentos. Las consultas deduplican sus términos después de
+normalizarlos y las listas protegidas incluyen cada historial una sola vez
+por término.
+
+El índice de **Tp** guarda un diccionario invertido de términos de los
+cuatro campos MI, con frecuencias por `record_id` y longitudes de
+documento. El propietario conserva un índice separado con los 12
+atributos originales para TF-IDF y BM25 de referencia. El proveedor
+simulado recibe las listas protegidas de EID y QID, accesibles por token
+HMAC-SHA-256. Cada lista de `record_id` se cifra con AES-128-GCM y usa
+como AAD el identificador de los índices y el token. Las dos claves son
+aleatorias e independientes de las de partición e integridad local. Los
+nonces de las listas usan un contador por clave. El destinatario médico
+calcula tokens y abre las listas solicitadas. Una consulta híbrida usa
+Tp y las listas cifradas. La recuperación de un historial se hace aparte
+y autentica y descifra las ocho celdas de Te del registro seleccionado.
+
+La simulación separa el índice de referencia del estado del proveedor y
+los resultados se relacionan por `record_id` interno. El CSV de búsqueda
+contiene únicamente la proyección y el número de resultados visibles
+para el perfil. El acceso del médico a las listas protegidas y su
+solicitud de reconstrucción se validan en la lógica de negocio.
+
+### Relevancia, combinación y evaluación
+
+Sea `N` el número de documentos, `df` los que contienen el término, `f`
+su frecuencia en el documento, `L` la longitud del documento y `L̄`
+la longitud media. Las puntuaciones suman las contribuciones de los
+términos distintos de la consulta.
+
+- **TF-IDF** suma `f × (1 + ln((N+1)/(df+1)))` con IDF suavizado y
+  frecuencia sin normalización por longitud.
+- **BM25** suma `ln(1 + (N−df+0,5)/(df+0,5)) × f × (k1+1) /
+  (f + k1 × (1−b+bL/L̄))`. Con `k1=1,5`, la contribución se satura
+  al aumentar la frecuencia. `b=0,75` controla la normalización por
+  longitud. El `k` de anonimización se configura en otra etapa.
+- **HS-T y HS-B** usan TF-IDF y BM25 sobre Tp, respectivamente. Para cada
+  resultado de Tp se multiplica su puntuación por `max(1,k)`, donde
+  `k` es el número de listas protegidas distintas en las que aparece.
+  Los empates se resuelven por `record_id` ascendente. Las coincidencias
+  exclusivamente protegidas se contabilizan en su fase y quedan fuera
+  de la lista final, según el algoritmo del artículo.
+
+En cada lote se seleccionan consultas sobre diagnóstico, diagnóstico
+y localidad, y diagnóstico con localidad y sexo. La relevancia se etiqueta
+por igualdad con esos criterios en el lote legítimo durante la evaluación.
+El artículo usa valoración humana. P@5 y P@10 dividen por 5 y 10 incluso
+cuando hay menos resultados. Las cuatro modalidades usan las mismas
+consultas. `perf_counter` mide por separado la construcción, búsqueda,
+consulta protegida y combinación. Los tamaños corresponden a los
+índices serializados en JSON compacto, con tokens hexadecimales y
+listas cifradas en Base64.
+
+### Estado y límites
+
+Los índices y las mediciones se guardan en
+`derived_results["hybrid_search"]`. Se invalidan al regenerar el lote,
+particionar de nuevo, cambiar la versión de normalización o volver a
+preparar el material criptográfico. Al cambiar de perfil se retiran la
+consulta, el resultado y la recuperación anterior.
+
+El índice HMAC con listas autenticadas es una aproximación didáctica
+al esquema que cita la sección 3.3.4 del artículo. La igualdad de tokens
+revela consultas repetidas y vincula una consulta con la misma entrada.
+El proveedor puede observar qué listas se consultan juntas y sus
+longitudes cifradas, que dan información sobre frecuencias. El
+contenido de las listas queda cifrado. La normalización y el ranking
+de Tp se ejecutan localmente sobre el índice médico disponible para el
+destinatario. En un servicio remoto, enviar también los términos en
+claro expondría su contenido. Los participantes y permisos de esta
+misión se simulan dentro de Streamlit.
 
 ## Pruebas
 
