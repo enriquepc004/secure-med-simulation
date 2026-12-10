@@ -9,6 +9,7 @@ presenta siete etapas inspiradas en Yang, Li y Niu (2015).
 > perfil de acceso. La misión 4 comprueba una copia recibida y la misión 5
 > ejecuta desafíos de integridad sobre bloques del proveedor simulado.
 > La misión 6 busca historiales y compara cuatro modalidades de relevancia.
+> La misión 7 ejecuta la evaluación y exporta sus resultados.
 
 ## Requisitos
 
@@ -35,8 +36,8 @@ activar el entorno con:
 
 Usa el menú lateral para acceder libremente a la introducción y a cualquiera de
 las siete etapas. El progreso cuenta pantallas visitadas, no operaciones
-criptográficas completadas. Los controles que dependen de lógica pendiente
-aparecen deshabilitados.
+criptográficas completadas. Los controles que requieren un lote o una
+partición se habilitan cuando están disponibles.
 
 ## Estructura
 
@@ -44,11 +45,10 @@ aparecen deshabilitados.
 - `views/`: bienvenida, misiones y componentes visuales compartidos.
 - `.streamlit/config.toml`: tema claro base de Streamlit.
 - `assets/styles.py`: estilos compartidos de la interfaz.
-- `src/`: generación, cifrado, anonimización, partición, reconstrucción,
-  integridad local y remota y búsqueda híbrida.
+- `src/`: lógica de las misiones y ejecución de la evaluación experimental.
 - `tests/`: pruebas de navegación, lógica de negocio e integración con Streamlit.
-- `data/synthetic/`, `experiments/`, `results/`: espacios reservados para
-  futuras fases del proyecto.
+- `results/`: directorio de salida sugerido para mediciones, figuras y archivos ZIP.
+- `data/synthetic/` y `experiments/`: carpetas para conjuntos y configuraciones auxiliares.
 
 ## Misión 1 · Historiales sintéticos
 
@@ -401,6 +401,98 @@ de Tp se ejecutan localmente sobre el índice médico disponible para el
 destinatario. En un servicio remoto, enviar también los términos en
 claro expondría su contenido. Los participantes y permisos de esta
 misión se simulan dentro de Streamlit.
+
+## Misión 7 · Resultados experimentales
+
+Abre **Resultados**, selecciona una configuración y marca qué experimentos
+quieres ejecutar. Pulsa **Ejecutar evaluación** para generar un lote
+independiente de las demostraciones. Puedes consultar en otro bloque los
+tiempos individuales de las misiones del lote activo.
+
+| Configuración | Tamaños del lote | Repeticiones de rendimiento | Desafíos remotos por condición |
+|---|---|---:|---:|
+| Rápida | 100 y 1.000 | 3 | 15 |
+| Completa | 100, 1.000, 5.000 y 10.000 | 5 | 100 |
+
+Ambas usan semilla 42, `k=5` y `t=0,20` de referencia. La configuración
+completa explora `k` en 2, 5, 10, 25, 50 y 100, y `t` en 1,00, 0,50,
+0,20, 0,10 y 0,05. La integridad remota prueba el 1, 5, 10 y 20 % de
+eliminación y cinco fases del protocolo con desafíos de 1, 5, 20 y 50
+bloques como configuración inicial. Los tamaños que superan el número
+de bloques se ajustan al total y se deduplican. Los porcentajes se
+redondean al número de bloques más cercano y se registra el porcentaje
+efectivo.
+
+### Metodología
+
+- Los experimentos de cifrado, reconstrucción e integridad local usan
+  todos los tamaños. Los barridos de `k` y `t`, la integridad remota y la
+  búsqueda usan el lote mayor. Los barridos varían uno de los umbrales
+  y mantienen fijo el otro.
+- Cada condición tiene una ejecución de calentamiento. Las filas de
+  rendimiento corresponden a ejecuciones posteriores. Los fallos del
+  calentamiento se identifican con repetición 0. Se registran media,
+  mediana, desviación estándar muestral, mínimo y máximo. Para una sola
+  muestra la dispersión se muestra como cero. Las figuras usan la mediana
+  de los tiempos y la media para frecuencias. Las barras de error de
+  frecuencias remotas indican error estándar.
+- La generación sintética mantiene los datos de entrada fijos para cada
+  tamaño. El cifrado y la construcción de índices se ejecutan nuevamente
+  con claves aleatorias. Se reutiliza una partición como entrada de
+  las reconstrucciones, la integridad local y la preparación remota.
+  Los desafíos siguen generándose con aleatoriedad criptográfica.
+- El cifrado alterna el orden completo y selectivo y mide la misma
+  operación celda a celda. La preparación de claves se sitúa antes del
+  intervalo medido. El volumen de entrada corresponde a la codificación
+  JSON de los valores y el de salida al Base64 de las celdas cifradas.
+  En reconstrucción se preparan los textos del descifrado de referencia
+  antes de medir esa fase. La comprobación de igualdad se mide por separado.
+- La integridad local cambia el diagnóstico de aproximadamente el 1 %
+  de los historiales, con un mínimo de uno. Ambos mecanismos verifican
+  las mismas filas. Se alterna el orden de mecanismos y de comprobaciones
+  intactas o modificadas. El resultado mide detección en ese escenario.
+  La autenticación de HMAC requiere la clave compartida.
+- En integridad remota se repiten la preparación y la generación de
+  etiquetas antes de la serie. La serie usa la última preparación válida
+  y un desafío nuevo para cada repetición. Las estadísticas conservan
+  tiempos globales y tiempos separados por desenlace: aceptado, bloque
+  ausente o prueba incorrecta. La probabilidad exacta corresponde a la
+  selección de bloques ausentes. Los bytes son tamaños de mensajes
+  serializados en memoria. El RSA de 512 bits es didáctico.
+- En búsqueda, cada repetición reconstruye los índices y usa las mismas
+  consultas y criterios de relevancia en las cuatro modalidades. Se alterna
+  cuál se mide primero dentro de cada par. Las figuras comparativas
+  resumen las tres consultas, y los CSV conservan las métricas por consulta
+  y la media de cada repetición. Los costes conjuntos de Tp y del índice
+  protegido se obtienen sumando los costes medidos de ambos índices.
+
+La sección 4 del artículo evalúa un conjunto clínico y recoge juicios
+humanos de relevancia. Aquí se usan datos sintéticos, criterios objetivos
+de relevancia y tiempos de cómputo local. La generalización global, el
+índice de tokens HMAC y las listas AES-GCM son las adaptaciones
+documentadas en las misiones anteriores. Los tiempos dependen del
+equipo, las bibliotecas y el tamaño de las muestras.
+
+### Terminal y descargas
+
+```powershell
+.\.venv\Scripts\python.exe -m src.run_experiments --preset rapida --output results/evaluacion_rapida
+.\.venv\Scripts\python.exe -m src.run_experiments --preset completa --output results/evaluacion_completa
+.\.venv\Scripts\python.exe -m src.run_experiments --preset completa --experiments cifrado anonimizacion --output results/cifrado_y_anonimizacion
+.\.venv\Scripts\python.exe -m src.run_experiments --config results/evaluacion_rapida/configuracion_experimental.json --output results/repeticion
+```
+
+`--config` admite el JSON exportado o un objeto de parámetros que
+sobrescribe la configuración inicial. Si el directorio de salida
+ya contiene archivos, se crea una subcarpeta con la fecha de ejecución.
+El programa exporta las mediciones válidas incluso si hay fallos y
+señala estos con un código de salida distinto de cero.
+
+En Streamlit, **Resumen general** ofrece el ZIP, dos CSV, el JSON de
+configuración y el resumen Markdown. En cada pestaña puedes seleccionar
+y descargar un PNG. El ZIP y la ejecución por terminal organizan las
+figuras y tablas en carpetas por experimento. Las exportaciones contienen
+parámetros y métricas escalares.
 
 ## Pruebas
 

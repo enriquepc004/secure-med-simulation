@@ -10,6 +10,12 @@ from src.dataset import ATTRIBUTE_GROUPS, MedicalRecord
 
 QID_COLUMNS = ATTRIBUTE_GROUPS["QID"]
 SUPPRESSED = "*"
+AGE_LEVELS = ("Exacta", "Intervalo de 10 años", "Intervalo de 20 años", "Suprimida")
+SEX_LEVELS = ("Exacto", "Suprimido")
+GEOGRAPHY_LEVELS = (
+    "Ciudad y código exactos", "Ciudad y prefijo", "Ciudad sin código",
+    "Región sin código", "Ciudad y código suprimidos",
+)
 REGIONS = {
     "Villa Ejemplo": "Interior simulado",
     "Valle Ficticio": "Interior simulado",
@@ -28,6 +34,7 @@ class AnonymizationResult:
     gcp: float
     k: int
     t: float
+    levels: tuple[str, str, str] = ("", "", "")
 
 
 def _age_levels(ages: tuple[int, ...]) -> list[tuple[tuple[str, ...], float]]:
@@ -122,10 +129,12 @@ def anonymize_records(
         tuple(record["postal_code"] for record in records),
     )
     candidates = sorted(
-        product(age_levels, sex_levels, geography_levels),
-        key=lambda levels: (levels[0][1] + levels[1][1] + levels[2][2]) / len(QID_COLUMNS),
+        product(enumerate(age_levels), enumerate(sex_levels), enumerate(geography_levels)),
+        key=lambda levels: (levels[0][1][1] + levels[1][1][1] + levels[2][1][2]) / len(QID_COLUMNS),
     )
-    for (age, age_loss), (sex, sex_loss), (city, postal_code, geography_loss) in candidates:
+    for (age_level, (age, age_loss)), (sex_level, (sex, sex_loss)), (
+        geography_level, (city, postal_code, geography_loss)
+    ) in candidates:
         generalized = list(zip(age, sex, city, postal_code))
         classes = diagnosis_classes(zip(generalized, diagnoses))
         sizes = {qid: sum(counts.values()) for qid, counts in classes.items()}
@@ -145,5 +154,6 @@ def anonymize_records(
                 gcp=(age_loss + sex_loss + geography_loss) / len(QID_COLUMNS),
                 k=k,
                 t=t,
+                levels=(AGE_LEVELS[age_level], SEX_LEVELS[sex_level], GEOGRAPHY_LEVELS[geography_level]),
             )
     raise ValueError("Ninguna generalización explorada cumple los umbrales k y t.")

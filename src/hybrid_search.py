@@ -388,7 +388,7 @@ class EvaluationResult:
 
 
 def evaluate_search(
-    assets: SearchAssets, originals: Sequence[MedicalRecord], profile: str
+    assets: SearchAssets, originals: Sequence[MedicalRecord], profile: str, *, hybrid_first: bool = False
 ) -> list[EvaluationResult]:
     if profile != OWNER:
         raise SearchError("La evaluación con datos originales es exclusiva del propietario.")
@@ -403,6 +403,8 @@ def evaluate_search(
             if all(row[column] == value for column, value in case.criteria)
         }
         for algorithm, hybrid_name in zip(ALGORITHMS, ("HS-T", "HS-B")):
+            if hybrid_first:
+                hybrid = search(assets.provider, PHYSICIAN, case.text, algorithm, keys=assets.recipient_keys)
             started = perf_counter()
             terms = query_terms(case.text)
             clear_started = perf_counter()
@@ -414,7 +416,8 @@ def evaluate_search(
                 precision_at(ids, relevant, 10),
                 {"clear": finished - clear_started, "total": finished - started},
             ))
-            hybrid = search(assets.provider, PHYSICIAN, case.text, algorithm, keys=assets.recipient_keys)
+            if not hybrid_first:
+                hybrid = search(assets.provider, PHYSICIAN, case.text, algorithm, keys=assets.recipient_keys)
             ids = [hit.record_id for hit in hybrid.ranked]
             results.append(EvaluationResult(
                 case.text, hybrid_name, len(ids), len(relevant), precision_at(ids, relevant, 5),

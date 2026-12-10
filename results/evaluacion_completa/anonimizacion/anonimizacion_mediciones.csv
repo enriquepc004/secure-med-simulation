@@ -1,0 +1,56 @@
+﻿experiment,repetition,size,k,t,sweep,age_level,sex_level,geography_level,outcome,classes,min_class,gcp,max_distance,total_ms
+anonimizacion,1,10000,2,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,40.269399993121624
+anonimizacion,2,10000,2,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,47.01260000001639
+anonimizacion,3,10000,2,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,38.75100001459941
+anonimizacion,4,10000,2,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,45.37710000295192
+anonimizacion,5,10000,2,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,45.23519999929704
+anonimizacion,1,10000,5,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,43.42770000221208
+anonimizacion,2,10000,5,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,44.81809999560937
+anonimizacion,3,10000,5,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,39.6889999974519
+anonimizacion,4,10000,5,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.57050000503659
+anonimizacion,5,10000,5,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,39.69649999635294
+anonimizacion,1,10000,10,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.54130001552403
+anonimizacion,2,10000,10,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,35.4016000055708
+anonimizacion,3,10000,10,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,37.92280002380721
+anonimizacion,4,10000,10,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.56329997931607
+anonimizacion,5,10000,10,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,38.67770000942983
+anonimizacion,1,10000,25,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.28990002209321
+anonimizacion,2,10000,25,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.497700003674254
+anonimizacion,3,10000,25,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,47.32690000673756
+anonimizacion,4,10000,25,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,40.833600010955706
+anonimizacion,5,10000,25,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,48.057999985758215
+anonimizacion,1,10000,50,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,39.359999995213
+anonimizacion,2,10000,50,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,36.416999995708466
+anonimizacion,3,10000,50,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,38.165200006915256
+anonimizacion,4,10000,50,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,42.28789999615401
+anonimizacion,5,10000,50,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,37.42070001317188
+anonimizacion,1,10000,100,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,38.88460001326166
+anonimizacion,2,10000,100,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,36.76139999879524
+anonimizacion,3,10000,100,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,34.42350000841543
+anonimizacion,4,10000,100,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,34.94170002522878
+anonimizacion,5,10000,100,0.2,k,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,35.589000006439164
+anonimizacion,1,10000,5,1.0,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,28.29990000464022
+anonimizacion,2,10000,5,1.0,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,26.91349998349324
+anonimizacion,3,10000,5,1.0,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,25.0512000056915
+anonimizacion,4,10000,5,1.0,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,25.983200001064688
+anonimizacion,5,10000,5,1.0,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,26.417899993248284
+anonimizacion,1,10000,5,0.5,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,26.85869997367263
+anonimizacion,2,10000,5,0.5,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,30.287700006738305
+anonimizacion,3,10000,5,0.5,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,25.63180000288412
+anonimizacion,4,10000,5,0.5,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,26.785099995322526
+anonimizacion,5,10000,5,0.5,t,Intervalo de 10 años,Exacto,Ciudad y código exactos,,108,6,0.030111111111111245,0.3821727272727273,36.256899998988956
+anonimizacion,1,10000,5,0.2,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,52.464300009887666
+anonimizacion,2,10000,5,0.2,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.54740000376478
+anonimizacion,3,10000,5,0.2,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,43.349599989596754
+anonimizacion,4,10000,5,0.2,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,38.97090000100434
+anonimizacion,5,10000,5,0.2,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,40.17780002322979
+anonimizacion,1,10000,5,0.1,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,37.64619998401031
+anonimizacion,2,10000,5,0.1,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,39.498700003605336
+anonimizacion,3,10000,5,0.1,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,37.78949999832548
+anonimizacion,4,10000,5,0.1,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.66620000614785
+anonimizacion,5,10000,5,0.1,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,41.71870002755895
+anonimizacion,1,10000,5,0.05,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,49.89880000357516
+anonimizacion,2,10000,5,0.05,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,40.27329999371432
+anonimizacion,3,10000,5,0.05,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,42.503700009547174
+anonimizacion,4,10000,5,0.05,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,39.84009998384863
+anonimizacion,5,10000,5,0.05,t,Suprimida,Exacto,Ciudad y código exactos,,12,797,0.25,0.027455361596009975,42.09350000019185

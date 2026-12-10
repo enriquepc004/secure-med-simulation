@@ -25,6 +25,10 @@ def _aad(record_id: str, column: str) -> bytes:
     return json.dumps([record_id, column], separators=(",", ":")).encode("utf-8")
 
 
+def encode_attribute(value: str | int) -> bytes:
+    return json.dumps(value, ensure_ascii=False).encode("utf-8")
+
+
 def generate_recipient_key() -> rsa.RSAPrivateKey:
     return rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
@@ -42,7 +46,7 @@ class AttributeEncryptor:
 
     def encrypt(self, record_id: str, column: str, value: str | int) -> str:
         nonce = next(self._nonces).to_bytes(NONCE_SIZE, "big")
-        plaintext = json.dumps(value, ensure_ascii=False).encode("utf-8")
+        plaintext = encode_attribute(value)
         ciphertext_and_tag = self._cipher.encrypt(nonce, plaintext, _aad(record_id, column))
         return base64.b64encode(nonce + ciphertext_and_tag).decode("ascii")
 

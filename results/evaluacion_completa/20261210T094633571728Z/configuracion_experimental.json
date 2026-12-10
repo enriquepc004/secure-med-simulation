@@ -1,0 +1,68 @@
+{
+  "config": {
+    "sizes": [
+      100,
+      1000,
+      5000,
+      10000
+    ],
+    "seed": 42,
+    "repetitions": 5,
+    "k_values": [
+      2,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "t_values": [
+      1.0,
+      0.5,
+      0.2,
+      0.1,
+      0.05
+    ],
+    "reference_k": 5,
+    "reference_t": 0.2,
+    "challenge_sizes": [
+      1,
+      5,
+      20,
+      50
+    ],
+    "deletion_percentages": [
+      1.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "remote_repetitions": 100,
+    "remote_table": "Tp",
+    "block_size": 1024,
+    "selected": [
+      "cifrado",
+      "anonimizacion",
+      "reconstruccion",
+      "integridad_local",
+      "integridad_remota",
+      "busqueda"
+    ]
+  },
+  "environment": {
+    "started_utc": "2026-12-10T09:44:24.128979+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.0",
+    "processor": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "logical_cpus": 12,
+    "ram_bytes": 16806252544,
+    "libraries": {
+      "streamlit": "1.68.0",
+      "cryptography": "51.0.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "faker": "40.69.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

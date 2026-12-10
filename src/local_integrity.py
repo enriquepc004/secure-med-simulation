@@ -231,7 +231,9 @@ class IntegrityDemo:
         self.revision += 1
 
 
-def prepare_integrity(result: ReconstructionResult) -> IntegrityDemo:
+def prepare_integrity(
+    result: ReconstructionResult, *, method_order: tuple[str, ...] = tuple(METHODS)
+) -> IntegrityDemo:
     """Keep legitimate snapshots, references and the working copy separate."""
     scope = IntegrityScope(result.partition_id, result.mode)
     if len(result.rows) != len(result.record_ids) or any(
@@ -245,6 +247,6 @@ def prepare_integrity(result: ReconstructionResult) -> IntegrityDemo:
     key = token_bytes(DIGEST_SIZE)
     references = {
         method: generate_references(scope, legitimate, method, key=key)
-        for method in METHODS
+        for method in method_order
     }
     return IntegrityDemo(scope, legitimate, [row.copy() for row in legitimate], references, key)

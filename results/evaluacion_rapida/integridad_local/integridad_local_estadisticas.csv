@@ -1,0 +1,49 @@
+﻿experiment,k,method,size,stage,t,outcome,metric,samples,sum,mean,median,stddev,min,max,scenario
+integridad_local,5,SHA-256 con XOR,100,references,0.2,,generation_ms,3,12.985400011530146,4.328466670510049,2.9091000033076853,2.531684591693869,2.8249000024516135,7.251400005770847,
+integridad_local,5,SHA-256 con XOR,100,references,0.2,,reference_bytes,3,9600,3200,3200,0.0,3200,3200,
+integridad_local,5,SHA-256 con XOR,100,,0.2,,verification_ms,3,14.37749998876825,4.792499996256083,3.357099980348721,2.5030054216956867,3.3377000072505325,7.682700001168996,intactos
+integridad_local,5,SHA-256 con XOR,100,,0.2,,verified,3,300,100,100,0.0,100,100,intactos
+integridad_local,5,SHA-256 con XOR,100,,0.2,,introduced,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,SHA-256 con XOR,100,,0.2,,detected,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,SHA-256 con XOR,100,,0.2,,passed,3,300,100,100,0.0,100,100,intactos
+integridad_local,5,SHA-256 con XOR,100,,0.2,,verification_ms,3,14.288899983512238,4.762966661170746,4.636199999367818,1.4634735209407663,3.3669999975245446,6.285699986619875,modificados
+integridad_local,5,SHA-256 con XOR,100,,0.2,,verified,3,300,100,100,0.0,100,100,modificados
+integridad_local,5,SHA-256 con XOR,100,,0.2,,introduced,3,3,1,1,0.0,1,1,modificados
+integridad_local,5,SHA-256 con XOR,100,,0.2,,detected,3,3,1,1,0.0,1,1,modificados
+integridad_local,5,SHA-256 con XOR,100,,0.2,,passed,3,297,99,99,0.0,99,99,modificados
+integridad_local,5,HMAC-SHA-256,100,references,0.2,,generation_ms,3,9.62009999784641,3.2066999992821366,3.0815000063739717,1.3452765647914318,1.9284000154584646,4.610199976013973,
+integridad_local,5,HMAC-SHA-256,100,references,0.2,,reference_bytes,3,9600,3200,3200,0.0,3200,3200,
+integridad_local,5,HMAC-SHA-256,100,,0.2,,verification_ms,3,13.516999984858558,4.505666661619519,4.925899993395433,1.2218098758970466,3.1291999912355095,5.461900000227615,intactos
+integridad_local,5,HMAC-SHA-256,100,,0.2,,verified,3,300,100,100,0.0,100,100,intactos
+integridad_local,5,HMAC-SHA-256,100,,0.2,,introduced,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,HMAC-SHA-256,100,,0.2,,detected,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,HMAC-SHA-256,100,,0.2,,passed,3,300,100,100,0.0,100,100,intactos
+integridad_local,5,HMAC-SHA-256,100,,0.2,,verification_ms,3,9.152899961918592,3.050966653972864,2.9403999797068536,0.3365587205797575,2.783599979011342,3.428900003200397,modificados
+integridad_local,5,HMAC-SHA-256,100,,0.2,,verified,3,300,100,100,0.0,100,100,modificados
+integridad_local,5,HMAC-SHA-256,100,,0.2,,introduced,3,3,1,1,0.0,1,1,modificados
+integridad_local,5,HMAC-SHA-256,100,,0.2,,detected,3,3,1,1,0.0,1,1,modificados
+integridad_local,5,HMAC-SHA-256,100,,0.2,,passed,3,297,99,99,0.0,99,99,modificados
+integridad_local,5,SHA-256 con XOR,1000,references,0.2,,generation_ms,3,227.5058999657631,75.83529998858769,71.71099999686703,7.552511074836207,71.24289998319,84.55199998570606,
+integridad_local,5,SHA-256 con XOR,1000,references,0.2,,reference_bytes,3,96000,32000,32000,0.0,32000,32000,
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,verification_ms,3,169.71149999881163,56.570499999603875,40.51800002343953,30.116241814364088,37.881099997321144,91.31239997805096,intactos
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,verified,3,3000,1000,1000,0.0,1000,1000,intactos
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,introduced,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,detected,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,passed,3,3000,1000,1000,0.0,1000,1000,intactos
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,verification_ms,3,239.01339998701587,79.67113332900529,80.08739998331293,9.601469998589513,69.86830002279021,89.05769998091273,modificados
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,verified,3,3000,1000,1000,0.0,1000,1000,modificados
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,introduced,3,30,10,10,0.0,10,10,modificados
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,detected,3,30,10,10,0.0,10,10,modificados
+integridad_local,5,SHA-256 con XOR,1000,,0.2,,passed,3,2970,990,990,0.0,990,990,modificados
+integridad_local,5,HMAC-SHA-256,1000,references,0.2,,generation_ms,3,164.39410002203658,54.79803334067886,51.24279999290593,10.588480111325344,46.444700012216344,66.70660001691431,
+integridad_local,5,HMAC-SHA-256,1000,references,0.2,,reference_bytes,3,96000,32000,32000,0.0,32000,32000,
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,verification_ms,3,231.88190002110787,77.29396667370263,71.48959999904037,30.2723123190355,50.344100018264726,110.04820000380278,intactos
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,verified,3,3000,1000,1000,0.0,1000,1000,intactos
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,introduced,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,detected,3,0,0,0,0.0,0,0,intactos
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,passed,3,3000,1000,1000,0.0,1000,1000,intactos
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,verification_ms,3,125.22309998166747,41.74103332722249,30.09269997710362,23.584494983898516,26.247000001603737,68.88340000296012,modificados
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,verified,3,3000,1000,1000,0.0,1000,1000,modificados
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,introduced,3,30,10,10,0.0,10,10,modificados
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,detected,3,30,10,10,0.0,10,10,modificados
+integridad_local,5,HMAC-SHA-256,1000,,0.2,,passed,3,2970,990,990,0.0,990,990,modificados
