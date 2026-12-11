@@ -22,7 +22,7 @@ MISSIONS = (
         "page": "mission_3",
         "number": 4,
         "title": "Reconstrucción",
-        "description": "Compara las vistas previstas para cada perfil.",
+        "description": "Recupera los atributos autorizados para cada perfil.",
     },
     {
         "page": "mission_4",
@@ -46,7 +46,7 @@ MISSIONS = (
         "page": "mission_7",
         "number": 8,
         "title": "Resultados",
-        "description": "Panel reservado para futuras mediciones.",
+        "description": "Ejecuta y compara experimentos sobre historiales sintéticos.",
     },
 )
 
@@ -62,18 +62,15 @@ ACTORS = (
 )
 
 
-def render_stage_heading(stage: dict[str, object]) -> None:
+def render_stage_heading(stage: dict[str, object], note: str | None = None) -> None:
     """Render a concise stage title, objective, and implementation status."""
     st.title(str(stage["title"]))
     st.markdown(
         f'<p class="stage-objective">{stage["description"]}</p>',
         unsafe_allow_html=True,
     )
-    st.markdown(
-        '<p class="implementation-note">Interfaz de demostración; '
-        "la operación criptográfica está pendiente.</p>",
-        unsafe_allow_html=True,
-    )
+    if note:
+        st.markdown(f'<p class="implementation-note">{note}</p>', unsafe_allow_html=True)
 
 
 def render_section_heading(title: str, subtitle: str | None = None) -> None:

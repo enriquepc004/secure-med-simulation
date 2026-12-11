@@ -1,0 +1,56 @@
+﻿experiment,age_level,geography_level,k,sex_level,size,sweep,t,outcome,metric,samples,sum,mean,median,stddev,min,max
+anonimizacion,Suprimida,Ciudad y código exactos,2,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,2,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,2,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,2,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,2,Exacto,10000,k,0.2,,total_ms,5,216.64530000998639,43.32906000199728,45.23519999929704,3.5957077561291455,38.75100001459941,47.01260000001639
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,k,0.2,,total_ms,5,209.20179999666288,41.84035999933258,41.57050000503659,2.273977449138256,39.6889999974519,44.81809999560937
+anonimizacion,Suprimida,Ciudad y código exactos,10,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,10,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,10,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,10,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,10,Exacto,10000,k,0.2,,total_ms,5,195.10670003364794,39.02134000672959,38.67770000942983,2.6095572021881153,35.4016000055708,41.56329997931607
+anonimizacion,Suprimida,Ciudad y código exactos,25,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,25,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,25,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,25,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,25,Exacto,10000,k,0.2,,total_ms,5,219.00610002921894,43.80122000584379,41.497700003674254,3.5696742204766485,40.833600010955706,48.057999985758215
+anonimizacion,Suprimida,Ciudad y código exactos,50,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,50,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,50,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,50,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,50,Exacto,10000,k,0.2,,total_ms,5,193.65080000716262,38.73016000143252,38.165200006915256,2.2604638216607267,36.416999995708466,42.28789999615401
+anonimizacion,Suprimida,Ciudad y código exactos,100,Exacto,10000,k,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,100,Exacto,10000,k,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,100,Exacto,10000,k,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,100,Exacto,10000,k,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,100,Exacto,10000,k,0.2,,total_ms,5,180.60020005214028,36.120040010428056,35.589000006439164,1.775026142689921,34.42350000841543,38.88460001326166
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,1.0,,classes,5,540,108,108,0.0,108,108
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,1.0,,min_class,5,30,6,6,0.0,6,6
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,1.0,,gcp,5,0.15055555555555622,0.030111111111111245,0.030111111111111245,0.0,0.030111111111111245,0.030111111111111245
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,1.0,,max_distance,5,1.9108636363636364,0.3821727272727273,0.3821727272727273,0.0,0.3821727272727273,0.3821727272727273
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,1.0,,total_ms,5,132.66569998813793,26.533139997627586,26.417899993248284,1.2018709414237745,25.0512000056915,28.29990000464022
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,0.5,,classes,5,540,108,108,0.0,108,108
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,0.5,,min_class,5,30,6,6,0.0,6,6
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,0.5,,gcp,5,0.15055555555555622,0.030111111111111245,0.030111111111111245,0.0,0.030111111111111245,0.030111111111111245
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,0.5,,max_distance,5,1.9108636363636364,0.3821727272727273,0.3821727272727273,0.0,0.3821727272727273,0.3821727272727273
+anonimizacion,Intervalo de 10 años,Ciudad y código exactos,5,Exacto,10000,t,0.5,,total_ms,5,145.82019997760653,29.164039995521307,26.85869997367263,4.330760393858909,25.63180000288412,36.256899998988956
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.2,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.2,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.2,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.2,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.2,,total_ms,5,216.51000002748333,43.302000005496666,41.54740000376478,5.37465536274506,38.97090000100434,52.464300009887666
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.1,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.1,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.1,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.1,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.1,,total_ms,5,198.31930001964793,39.663860003929585,39.498700003605336,1.9901751317087988,37.64619998401031,41.71870002755895
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.05,,classes,5,60,12,12,0.0,12,12
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.05,,min_class,5,3985,797,797,0.0,797,797
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.05,,gcp,5,1.25,0.25,0.25,0.0,0.25,0.25
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.05,,max_distance,5,0.13727680798004988,0.027455361596009975,0.027455361596009975,0.0,0.027455361596009975,0.027455361596009975
+anonimizacion,Suprimida,Ciudad y código exactos,5,Exacto,10000,t,0.05,,total_ms,5,214.60939999087714,42.92187999817543,42.09350000019185,4.0635835411133945,39.84009998384863,49.89880000357516
